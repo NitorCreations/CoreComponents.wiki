@@ -1,0 +1,81 @@
+**INCOMPLETE**
+
+WrappingParameterizedRunner
+===========================
+
+NOTE: This documentation assumes you know the basics of the Parameterized runner.
+
+Purpose
+-------
+The main purpose of this JUnit runner is to support the scenario where you want to combine the functionality of `@RunWith(Parameterized.class)` with `@RunWith(SomethingElse)` - a scenario not supported by the Parameterized runner. WrappingParameterizedRunner supports a chaining annotation which lets you specify which runner to run the parameterized tests with.
+
+The runner also works as a direct replacement for the Parameterized runner in cases when no other runner is needed, providing an alternative syntax (compared to Parameterized) to specify tests.
+
+Usage
+-----
+The runner is activated by annotating the class with `@RunWith(WrappingParameterizedRunner.class)`.
+
+Compatibility
+-------------
+WrappingParameterizedRunner is expected to be compatible with:
+* all runners that
+  * don't apply any custom classloading of the test class
+  * instantiate the test class using the default constructor
+* powermock (1.5.5 and newer) which does indeed apply custom classloading
+
+This means:
+* WrappingParameterizedRunner can be used with `@WrappedRunWith`:
+  * default runner (normally used when no `@RunWith` annotation present)
+  * spring (`SpringJUnit4ClassRunner`)
+  * mockito runner
+  * powermock runner
+* can not:
+  * `Suite` runner
+  * `Enclosed` runner (you can use `NestedRunner` instead - also provided in this project)
+  * `Categories` runner
+
+Note however that `WrappingParameterizedRunner` _can_ be used inside a class run with the `Enclosed` runner, or run by another class run with the Suite runner. The above limitations refer to whether they can be used with the `@WrappedRunWith` annotation or not.
+
+If you find a runner `WrappingParameterizedRunner` does not work with, file a bug! 
+
+Example
+-------
+
+```java
+@RunWith(WrappingParameterizedRunner.class)
+@WrappedRunWith(MockitoJUnitRunner.class)
+public class ExampleTest {
+	private final String str;
+	private final int id;
+
+	@Mock
+	private Runnable mock;
+
+	@ParameterizedSuite
+	public static void suite(ParameterizedSuiteBuilder builder) {
+		builder.constructWith("kala", 1);
+		builder.constructWith("foo", 42);
+	}
+
+	public WrappingParameterizedRunnerTest(String str, int id) {
+		this.str = str;
+		this.id = id;
+	}
+
+	@Test
+	public void ensureStringNotNull() throws Exception {
+		assertNotNull(str);
+	}
+
+	@Test
+	public void ensureMockAvailable() throws Exception {k
+		assertNotNull(mock);
+	}
+
+	@Test
+	@Ignore
+	public void ensureIdAtleast15() throws Exception {
+		assertTrue("Id should be at least 15, but was " + id, id >= 15);
+	}
+}
+```
