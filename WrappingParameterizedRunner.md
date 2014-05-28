@@ -81,3 +81,38 @@ public class ExampleTest {
 	}
 }
 ```
+Another example, this time not wrapping any other runner. Demonstrates that multiple constructor can be used. Tests all combinations of the numbers 0..49 and the strings "foo" and "bar", and additionally with just string "kala".
+
+```java
+@RunWith(WrappingParameterizedRunner.class)
+public class ExampleTest {
+	private final int i;
+	private final String x;
+
+	@ParameterizedSuite
+	public static void suite(ParameterizedSuiteBuilder builder) {
+		for (int i=0; i<50; ++i) {
+			for(String x : new String[] { "foo", "bar" }) {
+				builder.constructWith(i, x);
+			}
+		}
+		builder.constructWith("kala");
+	}
+
+	public WrappingParameterizedRunnerTest(int i, String x) {
+		this.i = i;
+		this.x = x;
+	}
+
+	public WrappingParameterizedRunnerTest(String x) {
+		this.i = 42;
+		this.x = x;
+	}
+
+
+	@Test
+	public void testSomeNonsense() throws Exception {
+		asserEquals("123", x + i);
+	}
+}
+```
