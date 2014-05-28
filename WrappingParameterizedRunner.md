@@ -81,7 +81,7 @@ public class ExampleTest {
 	}
 }
 ```
-Another example, this time not wrapping any other runner. Demonstrates that multiple constructor can be used. Tests all combinations of the numbers 0..49 and the strings "foo" and "bar", and additionally with just string "kala".
+Another example, this time not wrapping any other runner. Demonstrates that multiple constructors can be used. Tests all combinations of the numbers 0..49 and the strings "foo" and "bar", and additionally with just string "kala".
 
 ```java
 @RunWith(WrappingParameterizedRunner.class)
