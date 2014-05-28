@@ -55,6 +55,7 @@ public class ExampleTest {
 	public static void suite(ParameterizedSuiteBuilder builder) {
 		builder.constructWith("kala", 1);
 		builder.constructWith("foo", 42);
+		builder.constructWith("foo", 43).named("test with secret parameters");
 	}
 
 	public WrappingParameterizedRunnerTest(String str, int id) {
