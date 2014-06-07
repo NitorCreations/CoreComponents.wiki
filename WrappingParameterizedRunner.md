@@ -13,7 +13,34 @@ The WrappingParameterizedRunner runner also works as a direct replacement for th
 
 Usage
 -----
-The runner is activated by annotating the class with `@RunWith(WrappingParameterizedRunner.class)`.
+The runner is activated by annotating the test class with `@RunWith(WrappingParameterizedRunner.class)`.
+
+The runner requires the test class to contain a method which is called to determine which parameter sets the tests are to be run with. Just like with the standard Parameterized builder, the parameters are passed to the constructor of the test class when the tests are to be run.
+
+The test class can have multiple constructors; the parameter types are used to determine which constructor to use in each case. This resolution is done immediately when the parameters are given to the runner; thus failure to give correct paramters are detected while the parameters are generated and it's easy to find hw the broken parameters came to be. This resolution is done even when only a single constructor exists to get the same benefits.
+
+The method for creating paramter sets must be declared in the test class as such:
+    @ParameterizedSuite
+    public static void suite(ParameterizedSuiteBuilder builder) {
+        ...
+    }
+
+The name of the method does not matter. Inside the method the provided builder instance is used to register the parameters for constructing the test class. Example:
+
+   builder.constructWith("hello", 42);
+
+This call will thus throw an exception if it cannot find a constructor in the test class that accepts the given arguments. Example acceptable constructor:
+
+    public MyTestClass(String input, int itemNo) {
+        this.input = input;
+        this.itemNo = itemNo;
+    }
+
+If you want to parameterize the MockitoJUnitRunner runner, you add the following annotation to the test class:
+
+    @WrappedRunWith(MockitoJUnitRunner.class)
+
+When the annotation is not present, the default JUnit4 runner is used.
 
 Compatibility
 -------------
@@ -21,11 +48,11 @@ WrappingParameterizedRunner is expected to be compatible with:
 * all runners that
   * don't apply any custom classloading of the test class
   * instantiate the test class using the default constructor
-* powermock (1.5.5 and newer) which does indeed apply custom classloading
+* powermock (1.5.5 and newer) which does indeed apply custom classloading (explicit support included)
 
 This means:
 * WrappingParameterizedRunner can be used with `@WrappedRunWith`:
-  * default runner (normally used when no `@RunWith` annotation present)
+  * default runner (normally used when no `@RunWith` or `@WrappedRunWith` annotation present)
   * spring (`SpringJUnit4ClassRunner`)
   * mockito runner
   * powermock runner
