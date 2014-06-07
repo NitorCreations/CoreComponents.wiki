@@ -7,9 +7,9 @@ NOTE: This documentation assumes you know the basics of the Parameterized runner
 
 Purpose
 -------
-The main purpose of this JUnit runner is to support the scenario where you want to combine the functionality of `@RunWith(Parameterized.class)` with `@RunWith(SomethingElse)` - a scenario not supported by the Parameterized runner. WrappingParameterizedRunner supports a chaining annotation which lets you specify which runner to run the parameterized tests with.
+The main purpose of this JUnit runner is to support the scenario where you want to combine the functionality of `@RunWith(Parameterized.class)` with `@RunWith(SomethingElse)` - a scenario neither supported by JUnit nor by the Parameterized runner. WrappingParameterizedRunner overcomes this through a chaining annotation which lets one specify a second runner to run the parameterized tests with.
 
-The runner also works as a direct replacement for the Parameterized runner in cases when no other runner is needed, providing an alternative syntax (compared to Parameterized) to specify tests.
+The WrappingParameterizedRunner runner also works as a direct replacement for the Parameterized runner in cases when no other runner is needed, providing an alternative syntax (compared to Parameterized) to specify tests.
 
 Usage
 -----
