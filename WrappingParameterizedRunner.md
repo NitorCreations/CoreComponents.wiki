@@ -1,8 +1,3 @@
-**INCOMPLETE**
-
-WrappingParameterizedRunner
-===========================
-
 NOTE: This documentation assumes you know the basics of the Parameterized runner.
 
 Purpose
@@ -74,8 +69,8 @@ Note however that `WrappingParameterizedRunner` _can_ be used inside a class run
 
 If you find a runner `WrappingParameterizedRunner` does not work with, file a bug! 
 
-Example
--------
+Examples
+--------
 Example that wraps the `MockitoJUnitRunner` and sets up 3 sets of parameters, one of which has a custom name (shown in the JUnit test tree in Eclipse for example). The default name contains the parameter set index and the parameter values.
 
 ```java
