@@ -20,25 +20,34 @@ The runner requires the test class to contain a method which is called to determ
 The test class can have multiple constructors; the parameter types are used to determine which constructor to use in each case. This resolution is done immediately when the parameters are given to the runner; thus failure to give correct paramters are detected while the parameters are generated and it's easy to find hw the broken parameters came to be. This resolution is done even when only a single constructor exists to get the same benefits.
 
 The method for creating paramter sets must be declared in the test class as such:
+
+```java
     @ParameterizedSuite
     public static void suite(ParameterizedSuiteBuilder builder) {
         ...
     }
+```
 
 The name of the method does not matter. Inside the method the provided builder instance is used to register the parameters for constructing the test class. Example:
 
-   builder.constructWith("hello", 42);
+```java
+       builder.constructWith("hello", 42);
+```
 
 This call will thus throw an exception if it cannot find a constructor in the test class that accepts the given arguments. Example acceptable constructor:
 
+```java
     public MyTestClass(String input, int itemNo) {
         this.input = input;
         this.itemNo = itemNo;
     }
+```
 
 If you want to parameterize the MockitoJUnitRunner runner, you add the following annotation to the test class:
 
-    @WrappedRunWith(MockitoJUnitRunner.class)
+```java
+@WrappedRunWith(MockitoJUnitRunner.class)
+```
 
 When the annotation is not present, the default JUnit4 runner is used.
 
