@@ -10,7 +10,7 @@ Usage
 -----
 The runner is activated by annotating the test class with `@RunWith(WrappingParameterizedRunner.class)`.
 
-The runner requires the test class to contain a method which is called to determine which parameter sets the tests are to be run with. Just like with the standard Parameterized builder, the parameters are passed to the constructor of the test class when the tests are to be run.
+The runner requires the test class to contain a method which is called to determine which parameter sets the tests are to be run with. Just like with the standard Parameterized builder, the parameters are then passed to the constructor of the test class when the tests are to be run.
 
 The test class can have multiple constructors; the parameter types are used to determine which constructor to use in each case. This resolution is done immediately when the parameters are given to the runner; thus failure to give correct paramters are detected while the parameters are generated and it's easy to find hw the broken parameters came to be. This resolution is done even when only a single constructor exists to get the same benefits.
 
