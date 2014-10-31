@@ -101,7 +101,7 @@ public class ExampleTest {
 	}
 
 	@Test
-	public void ensureMockAvailable() throws Exception {k
+	public void ensureMockAvailable() throws Exception {
 		assertNotNull(mock);
 	}
 
